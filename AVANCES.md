@@ -5,7 +5,8 @@ Progreso del proyecto por fases.
 Para entender qué hace cada fase, ver [`ETAPAS.md`](ETAPAS.md).
 Para saber qué hay en el repositorio, ver [`ESTRUCTURA.md`](ESTRUCTURA.md).
 
-**Fase actual: 3 — Preparar los datos.**
+**Fase actual: 2 — Crear la base de datos.** Terminada y commiteada.
+Antes de abrir la fase 3 toca repasar lo hecho.
 
 ---
 
@@ -31,7 +32,7 @@ Comprobación: `python -m src.config`
 - [x] `database/reset.sql` para partir limpio cuando haga falta
 - [x] Esquema aplicado sobre una base vacía
 - [x] Verificado: 11 tablas
-- [ ] Commit en la rama `main`
+- [x] Commit en la rama `main` — `925f56d`
 
 Comprobación: `python -m database` debe decir 11.
 
@@ -55,16 +56,29 @@ Comprobación: `python -m database` debe decir 11.
 
 ---
 
-## Fase 3 · Preparar los datos — siguiente
+## Fase 3 · Preparar los datos — no empezada
 
-- [x] `src/extraccion.py` escrito
-- [ ] `GOOGLE_SHEETS_ID` completado en el `.env`
+- [ ] `src/extraccion.py` escrito
 - [ ] Probado contra el Google Sheet real
 - [ ] Probado contra el Excel de hojas de vida
 - [ ] Archivos crudos quedando en `data/raw/`
 - [ ] Contadas las filas que trajo cada planilla
 
-El código está escrito pero **todavía no se ha ejecutado nunca**.
+El archivo existe pero está vacío: se escribe cuando empiece la fase.
+
+El Sheet se abre por su nombre, `EEMM`, así que no hace falta el
+`GOOGLE_SHEETS_ID` para partir. Conviene completarlo igual más adelante:
+el ID no cambia aunque alguien le cambie el nombre al archivo.
+
+### Hojas que el proyecto anterior leía
+
+`PMP` · `PMP IM>12` · `AE` · `AP` · `CS` · `CATASTRO` · `OT26` ·
+`HDV IM≥12` · `AMFE EQUIPOS` · `IT`
+
+El modelo nuevo además necesita `TIPO_EQUIPO` (antes `INDICES Y COSTOS`),
+`DATOS_UNIDADES`, `AGENDA`, `DATOS_PERSONAL_CLINICO`, `DATOS_PROVEEDORES`,
+`HDV ECER` y `GESTION DE FALLAS`. Por eso la extracción baja **todas** las
+hojas del Sheet, no solo las diez de antes.
 
 ---
 
@@ -108,31 +122,15 @@ El código está escrito pero **todavía no se ha ejecutado nunca**.
 
 ## Cómo continuar
 
-### 1. Commit de la fase 2
+Repasar la fase 2 antes de abrir la 3: revisar el `schema.sql` tabla por tabla
+y comprobar que la base quedó como se espera.
 
 ```powershell
 cd "C:\Users\herma\OneDrive\Escritorio\HRC-CEMS"
-git add .
-git commit -m "Fase 2: base de datos con 11 tablas"
-git push origin main
+python -m database
 ```
 
-### 2. Completar el ID del Google Sheet
-
-Está en la URL del Sheet, entre `/d/` y `/edit`. Va en el `.env`,
-en la línea `GOOGLE_SHEETS_ID=`.
-
-Para comprobar que quedó bien:
-
-```powershell
-python -m src.config
-```
-
-Debe decir "Configuración correcta".
-
-### 3. Recién ahí, fase 3
-
-Ejecutar la extracción y revisar qué archivos aparecen en `data/raw/`.
+La fase 3 se escribe parte por parte, no de una vez.
 
 ---
 

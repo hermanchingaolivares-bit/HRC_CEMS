@@ -1,59 +1,61 @@
 # HRC-CEMS
 
-Sistema de gestion de equipos medicos de la unidad de Ingenieria Clinica
-del **Hospital Regional de Copiapo**.
+Sistema de gestión de equipos médicos de la unidad de Ingeniería Clínica
+del **Hospital Regional de Copiapó**.
 
 El objetivo es una web en la LAN del hospital que muestre el inventario de equipos,
-el estado de los mantenimientos y el analisis de fallas. Los datos se consolidan
+el estado de los mantenimientos y el análisis de fallas. Los datos se consolidan
 desde las planillas que la unidad ya usa: un Google Sheet y un Excel de hojas de vida.
 
-**Esta web no cambia como trabaja la unidad.** La digitacion sigue siendo manual
+**Esta web no cambia cómo trabaja la unidad.** La digitación sigue siendo manual
 en las fuentes de siempre. El sistema solo recopila, ordena y muestra.
 
 ---
 
-## En que va
+## En qué va
 
-Fase 2 de 7: creando la base de datos.
-El detalle esta en [`AVANCES.md`](AVANCES.md).
+Fases 1 y 2 terminadas: el proyecto está estructurado y la base de datos creada,
+con sus 11 tablas. La fase 3 —traer los datos de las planillas— todavía no empieza.
+
+El detalle está en [`AVANCES.md`](AVANCES.md).
 
 ---
 
-## Como esta armado
+## Cómo está armado
 
 ```
-src/        El ETL: extraccion, limpieza y carga
+src/        El ETL: extracción, limpieza y carga
 database/   Las 11 tablas de PostgreSQL
 data/       Los datos en sus tres etapas
 legacy/     El proyecto anterior, solo para consultar
 ```
 
-La descripcion completa esta en [`ESTRUCTURA.md`](ESTRUCTURA.md).
+La descripción completa está en [`ESTRUCTURA.md`](ESTRUCTURA.md).
 
 ---
 
-## Poner en marcha una maquina nueva
+## Poner en marcha una máquina nueva
 
 Requiere **Python 3.11 o superior** y **PostgreSQL 18**.
 
-Instalar las librerias:
+Instalar las librerías:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Crear la configuracion a partir de la plantilla y rellenarla:
+Crear la configuración a partir de la plantilla y rellenarla:
 
 ```powershell
 copy .env.example .env
 ```
 
 El `.env` necesita cuatro cosas: el ID del Google Sheet, la ruta al Excel de hojas
-de vida en esta maquina, la contrasena de PostgreSQL y la ruta a las credenciales.
+de vida en esta máquina, la contraseña de PostgreSQL y la ruta a las credenciales.
 
-Ademas del `.env` hace falta `secrets/credentials.json`, que es una cuenta de servicio
+Además del `.env` hace falta `secrets/credentials.json`, que es una cuenta de servicio
 de Google con permiso de lectura sobre el Sheet. Ninguno de los dos se sube a GitHub,
-asi que hay que crearlos en cada maquina.
+así que hay que crearlos en cada máquina.
 
 Crear la base y aplicar el esquema:
 
@@ -62,7 +64,7 @@ Crear la base y aplicar el esquema:
 & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d hrc_cems -f database/schema.sql
 ```
 
-Comprobar que todo quedo bien:
+Comprobar que todo quedó bien:
 
 ```powershell
 python -m src.config
@@ -78,10 +80,10 @@ tienen que ser 11.
 
 - [`ETAPAS.md`](ETAPAS.md) — qué hace cada una de las siete etapas
 - [`ESTRUCTURA.md`](ESTRUCTURA.md) — qué hay en el repositorio y para qué sirve
-- [`AVANCES.md`](AVANCES.md) — en que fase vamos y que falta
-- `legacy/ORIENTACION_PROYECTO.md` — diagnostico del prototipo anterior
-- `legacy/GUIA_BASES_DATOS.md` — por que PostgreSQL
+- [`AVANCES.md`](AVANCES.md) — en qué fase vamos y qué falta
+- `legacy/ORIENTACION_PROYECTO.md` — diagnóstico del prototipo anterior
+- `legacy/GUIA_BASES_DATOS.md` — por qué PostgreSQL
 
 ---
 
-Herman Chingas Olivares · Ingenieria Clinica, Hospital Regional de Copiapo
+Herman Chingas Olivares · Ingeniería Clínica, Hospital Regional de Copiapó
