@@ -1,86 +1,87 @@
 # HRC-CEMS
 
-Sistema de gestión de equipos médicos (EEMM) de la unidad de Ingeniería Clínica del **Hospital Regional de Copiapó**.
+Sistema de gestion de equipos medicos de la unidad de Ingenieria Clinica
+del **Hospital Regional de Copiapo**.
 
-El objetivo es una aplicación web desplegada en la LAN del hospital que muestre el inventario de equipos, el estado de los mantenimientos y el análisis de fallas, alimentada por un ETL que consolida los datos hoy dispersos en Google Sheets y planillas Excel.
+El objetivo es una web en la LAN del hospital que muestre el inventario de equipos,
+el estado de los mantenimientos y el analisis de fallas. Los datos se consolidan
+desde las planillas que la unidad ya usa: un Google Sheet y un Excel de hojas de vida.
 
-> **Estado: fase 2 en curso.** La base de datos esta operativa y el ETL ya carga los catalogos: 125 tipos de equipo y 133 unidades del hospital. Siguen el universo de equipos, las hojas de vida y las ordenes de trabajo. La aplicacion web (`app/`) todavia no empieza.
+**Esta web no cambia como trabaja la unidad.** La digitacion sigue siendo manual
+en las fuentes de siempre. El sistema solo recopila, ordena y muestra.
 
-## Estructura
+---
+
+## En que va
+
+Fase 2 de 7: creando la base de datos.
+El detalle esta en [`AVANCES.md`](AVANCES.md).
+
+---
+
+## Como esta armado
 
 ```
-HRC-CEMS/
-├── app/            Web Flask: rutas, servicios, modelos, plantillas, estáticos
-├── etl/            Extracción, transformación, carga y contratos de datos
-├── core/           Configuración y utilidades transversales
-├── database/       Esquema SQL y migraciones numeradas
-├── analytics/      Modelos de análisis y notebooks
-├── data/           Datos de entrada y salida (contenido no versionado)
-├── reports/        Figuras y exportaciones generadas (no versionado)
-├── logs/           Registros de ejecución (no versionado)
-├── tests/          Pruebas unitarias e integración
-├── docs/           Documentación técnica
-├── scripts/        Utilidades de línea de comandos
-└── legacy/         Borrador anterior, archivado como referencia
+src/        El ETL: extraccion, limpieza y carga
+database/   Las 11 tablas de PostgreSQL
+data/       Los datos en sus tres etapas
+legacy/     El proyecto anterior, solo para consultar
 ```
 
-`legacy/` contiene el prototipo previo: exploraciones de extracción, procesamiento y clustering, además de tres documentos de orientación. **No es código en producción ni está pensado para ejecutarse**; se conserva porque documenta el dominio y las reglas de negocio que hay que reimplementar.
+La descripcion completa esta en [`ESTRUCTURA.md`](ESTRUCTURA.md).
 
-## Puesta en marcha
+---
 
-Requiere **Python 3.11 o superior** (el entorno de desarrollo actual usa Anaconda con Python 3.13).
+## Poner en marcha una maquina nueva
 
-```bash
-python -m venv .venv
-```
+Requiere **Python 3.11 o superior** y **PostgreSQL 18**.
 
-```bash
-.venv\Scripts\activate
-```
+Instalar las librerias:
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-Copiar la plantilla de variables de entorno y rellenarla:
+Crear la configuracion a partir de la plantilla y rellenarla:
 
-```bash
+```powershell
 copy .env.example .env
 ```
 
-Además del `.env`, el ETL necesitará `secrets/credentials.json`: una service account de Google con acceso de lectura al Google Sheet `EEMM`. Ninguno de los dos se versiona, así que hay que crearlos en cada máquina.
+El `.env` necesita cuatro cosas: el ID del Google Sheet, la ruta al Excel de hojas
+de vida en esta maquina, la contrasena de PostgreSQL y la ruta a las credenciales.
 
-## Desarrollo
+Ademas del `.env` hace falta `secrets/credentials.json`, que es una cuenta de servicio
+de Google con permiso de lectura sobre el Sheet. Ninguno de los dos se sube a GitHub,
+asi que hay que crearlos en cada maquina.
 
-Linter y formateador:
+Crear la base y aplicar el esquema:
 
-```bash
-python -m ruff check .
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE DATABASE hrc_cems;"
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d hrc_cems -f database/schema.sql
 ```
 
-```bash
-python -m ruff format .
+Comprobar que todo quedo bien:
+
+```powershell
+python -m src.config
+python -m database
 ```
 
-Pruebas:
+El primero revisa el `.env` y que los archivos existan. El segundo cuenta las tablas:
+tienen que ser 11.
 
-```bash
-python -m pytest
-```
+---
 
-Una prueba concreta:
+## Documentos
 
-```bash
-python -m pytest tests/unit/test_x.py::test_caso -v
-```
+- [`ETAPAS.md`](ETAPAS.md) — qué hace cada una de las siete etapas
+- [`ESTRUCTURA.md`](ESTRUCTURA.md) — qué hay en el repositorio y para qué sirve
+- [`AVANCES.md`](AVANCES.md) — en que fase vamos y que falta
+- `legacy/ORIENTACION_PROYECTO.md` — diagnostico del prototipo anterior
+- `legacy/GUIA_BASES_DATOS.md` — por que PostgreSQL
 
-La configuración de ambas herramientas está en `pyproject.toml`. `legacy/` queda excluido del linter a propósito.
+---
 
-## Documentación
-
-- `CLAUDE.md`: guía del repositorio, estado del código, flujo de datos y glosario de siglas del dominio clínico.
-- `docs/COMO_EJECUTAR.md`: cómo correr el ETL desde Spyder y dónde queda guardado cada dato.
-- `docs/PLAN_FASE_2.md`: el plan del ETL, con las decisiones cerradas y el orden de los cortes.
-- `legacy/ORIENTACION_PROYECTO.md`: diagnóstico del prototipo y hoja de ruta por fases.
-- `legacy/ESTRUCTURA_PROYECTO.md`: arquitectura propuesta con plantillas de referencia.
-- `legacy/GUIA_BASES_DATOS.md`: comparativa de motores SQL y pasos de migración.
+Herman Chingas Olivares · Ingenieria Clinica, Hospital Regional de Copiapo
