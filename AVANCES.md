@@ -56,19 +56,30 @@ Comprobación: `python -m database` debe decir 11.
 
 ---
 
-## Fase 3 · Preparar los datos — no empezada
+## Fase 3 · Preparar los datos — código listo, falta correrlo con credenciales
 
-- [ ] `src/extraccion.py` escrito
-- [ ] Probado contra el Google Sheet real
-- [ ] Probado contra el Excel de hojas de vida
-- [ ] Archivos crudos quedando en `data/raw/`
-- [ ] Contadas las filas que trajo cada planilla
+- [x] `src/extraccion.py` escrito (recupera las reglas del ETL de `1e7c470`)
+- [x] Probado contra el Excel de hojas de vida (copia de `legacy/HRC-CEMS-beta/`): 963 hojas, 24.259 filas
+- [x] Probado contra una exportación del Sheet (`EEMM (1).xlsx`) en lugar de la API: 54 hojas, 38.272 filas
+- [x] Pruebas en `tests/test_extraccion.py` (`python -m pytest`)
+- [ ] Corrido contra el Google Sheet real por la API, en el PC con las credenciales
+- [ ] Revisado `data/raw/_resumen_extraccion.csv`: filas que trajo cada planilla
 
-El archivo existe pero está vacío: se escribe cuando empiece la fase.
+Qué deja en `data/raw/`:
 
-El Sheet se abre por su nombre, `EEMM`, así que no hace falta el
-`GOOGLE_SHEETS_ID` para partir. Conviene completarlo igual más adelante:
-el ID no cambia aunque alguien le cambie el nombre al archivo.
+| Archivo | Qué es |
+|---|---|
+| `data/raw/<hoja>.csv` | Cada hoja del Sheet `EEMM`, como texto, tal como se ve |
+| `data/raw/hojas_de_vida/<hoja>.csv` | Cada hoja del Excel de hojas de vida (fechas en AAAA-MM-DD) |
+| `data/raw/_resumen_extraccion.csv` | Filas y columnas por hoja, y fecha de la corrida |
+
+El nombre de archivo es el de la hoja sin tildes y con símbolos y espacios
+pasados a `_`: `PMP IM>12` → `PMP_IM_12.csv`. La regla vive en
+`nombre_de_archivo()` y la limpieza la importa desde ahí.
+
+El Sheet se abre por su ID si `GOOGLE_SHEETS_ID` está en el `.env`; si no,
+por su nombre (`GOOGLE_SHEETS_NOMBRE`, por defecto `EEMM`). Conviene
+completar el ID: no cambia aunque alguien le cambie el nombre al archivo.
 
 ### Hojas que el proyecto anterior leía
 
