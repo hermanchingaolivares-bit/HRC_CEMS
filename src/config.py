@@ -20,12 +20,17 @@ load_dotenv(RAIZ / ".env")
 
 # --- Google Sheets ------------------------------------------
 GOOGLE_SHEETS_ID = os.getenv("GOOGLE_SHEETS_ID", "")
+# Si no hay ID, el libro se abre por su nombre. El ID es mas seguro: no cambia
+# aunque alguien le cambie el nombre al archivo.
+GOOGLE_SHEETS_NOMBRE = os.getenv("GOOGLE_SHEETS_NOMBRE", "EEMM")
 GOOGLE_CREDENTIALS_PATH = RAIZ / os.getenv(
     "GOOGLE_CREDENTIALS_PATH", "secrets/credentials.json"
 )
 
 # --- Excel de hojas de vida ---------------------------------
-EXCEL_HOJA_DE_VIDA_PATH = Path(os.getenv("EXCEL_HOJA_DE_VIDA_PATH", ""))
+# None si el .env no la trae. Path("") seria "." y pareceria una ruta valida.
+_excel = os.getenv("EXCEL_HOJA_DE_VIDA_PATH", "").strip().strip('"')
+EXCEL_HOJA_DE_VIDA_PATH = Path(_excel) if _excel else None
 
 # --- Base de datos ------------------------------------------
 DATABASE_URL = os.getenv("DATABASE_URL", "")
@@ -46,13 +51,13 @@ def verificar():
     """
     problemas = []
 
-    if not GOOGLE_SHEETS_ID:
-        problemas.append("GOOGLE_SHEETS_ID esta vacio en .env")
+    if not GOOGLE_SHEETS_ID and not GOOGLE_SHEETS_NOMBRE:
+        problemas.append("Falta GOOGLE_SHEETS_ID o GOOGLE_SHEETS_NOMBRE en .env")
 
     if not GOOGLE_CREDENTIALS_PATH.exists():
         problemas.append(f"No se encuentra {GOOGLE_CREDENTIALS_PATH}")
 
-    if not str(EXCEL_HOJA_DE_VIDA_PATH):
+    if EXCEL_HOJA_DE_VIDA_PATH is None:
         problemas.append("EXCEL_HOJA_DE_VIDA_PATH esta vacio en .env")
     elif not EXCEL_HOJA_DE_VIDA_PATH.exists():
         problemas.append(f"No se encuentra el Excel: {EXCEL_HOJA_DE_VIDA_PATH}")
@@ -78,9 +83,10 @@ def verificar():
 
 if __name__ == "__main__":
     print(f"Raiz del proyecto : {RAIZ}")
-    print(f"Google Sheets ID  : {GOOGLE_SHEETS_ID or '(vacio)'}")
+    print(f"Google Sheets ID  : {GOOGLE_SHEETS_ID or '(vacio, se abre por nombre)'}")
+    print(f"Google Sheets     : {GOOGLE_SHEETS_NOMBRE}")
     print(f"Credenciales      : {GOOGLE_CREDENTIALS_PATH}")
-    print(f"Excel hojas vida  : {EXCEL_HOJA_DE_VIDA_PATH}")
+    print(f"Excel hojas vida  : {EXCEL_HOJA_DE_VIDA_PATH or '(vacio)'}")
     print(f"Base de datos     : {DATABASE_URL.split('@')[-1] if '@' in DATABASE_URL else '(vacio)'}")
     print(f"Debug             : {DEBUG}")
     print()
