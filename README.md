@@ -76,6 +76,38 @@ tienen que ser 11.
 
 ---
 
+## Bajar los datos de las planillas (etapa 3)
+
+En el *Anaconda Prompt*, desde la carpeta del proyecto:
+
+```powershell
+conda activate cems
+pip install -r requirements.txt
+python -m src.config
+python -m src.extraccion
+```
+
+`python -m src.config` tiene que decir dónde están las credenciales y el Excel
+antes de seguir. `python -m src.extraccion` baja las dos fuentes a `data/raw/` y
+deja el conteo de filas en `data/raw/_resumen_extraccion.csv`. Para bajar solo
+una: `python -m src.extraccion --solo google` o `--solo excel`. En Spyder basta
+con abrir `src/extraccion.py` y presionar F5.
+
+Cada corrida deja su registro en `logs/extraccion_<fecha>.log`. Si falla una
+fuente, la otra se baja igual y el error queda en ese registro.
+
+Errores frecuentes:
+
+| Lo que dice | Qué revisar |
+|---|---|
+| `No se encuentra la credencial de Google` | Que exista `secrets/credentials.json`, o `GOOGLE_CREDENTIALS_PATH` en el `.env` |
+| `SpreadsheetNotFound` o `PermissionError` de Google | Compartir el Sheet con el correo de la cuenta de servicio (campo `client_email` del JSON), como lector |
+| `APIError ... has not been used in project` | Habilitar *Google Sheets API* y *Google Drive API* en el proyecto de Google Cloud de la cuenta de servicio |
+| `No se encuentra el Excel de hojas de vida` | La ruta de `EXCEL_HOJA_DE_VIDA_PATH`. Escribirla con `/`, sin comillas |
+| `Falta la libreria gspread` | Activar el entorno `cems` e instalar `requirements.txt` |
+
+---
+
 ## Documentos
 
 - [`ETAPAS.md`](ETAPAS.md) — qué hace cada una de las siete etapas

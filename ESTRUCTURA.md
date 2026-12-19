@@ -27,6 +27,8 @@ HRC-CEMS/
 │   ├── clean/            Despues de normalizar y validar
 │   └── processed/        Lo que efectivamente entro a la base
 │
+├── tests/                Pruebas (python -m pytest)
+│
 ├── legacy/               Proyecto anterior. Solo para consultar
 │   ├── scripts/          Como se resolvieron antes las cosas
 │   ├── data/             Datos del prototipo
@@ -57,7 +59,9 @@ porque la digitacion sigue siendo manual en las fuentes de siempre.
 De ahi pasan por tres pasos, cada uno en su modulo y cada uno dejando su resultado
 en una carpeta distinta de `data/`, para poder revisar en que punto se rompio algo:
 
-**Extraccion** (`extraccion.py`) baja los datos tal como estan y los guarda en `data/raw/`.
+**Extraccion** (`extraccion.py`) baja los datos tal como estan y los guarda en `data/raw/`:
+un CSV por hoja del Sheet, un CSV por hoja del Excel en `data/raw/hojas_de_vida/` y el
+conteo de filas en `data/raw/_resumen_extraccion.csv`.
 Nada se corrige en este paso a proposito: si la planilla trae un error, ese error queda
 registrado para poder corregirlo en el origen.
 

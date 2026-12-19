@@ -23,6 +23,9 @@ pandas>=2.2
 # --- Base de datos (src/carga.py, database/) ---
 psycopg2-binary>=2.9
 
+# --- Pruebas (tests/) ---
+pytest>=8.0
+
 # --- Web, fase 6 ---
 Flask>=3.0
 
