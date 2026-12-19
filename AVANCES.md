@@ -59,7 +59,7 @@ Comprobación: `python -m database` debe decir 11.
 ## Fase 3 · Preparar los datos — código listo, falta correrlo con credenciales
 
 - [x] `src/extraccion.py` escrito (recupera las reglas del ETL de `1e7c470`)
-- [x] Probado contra el Excel de hojas de vida (copia de `legacy/`): 963 hojas, 24.259 filas
+- [x] Probado contra el Excel de hojas de vida (copia de `legacy/HRC-CEMS-beta/`): 963 hojas, 24.259 filas
 - [x] Probado contra una exportación del Sheet (`EEMM (1).xlsx`) en lugar de la API: 54 hojas, 38.272 filas
 - [x] Pruebas en `tests/test_extraccion.py` (`python -m pytest`)
 - [ ] Corrido contra el Google Sheet real por la API, en el PC con las credenciales

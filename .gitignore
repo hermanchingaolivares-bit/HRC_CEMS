@@ -18,8 +18,8 @@ logs/**
 !logs/**/.gitkeep
 
 # --- Planillas de referencia: binarios de varios MB ---
-legacy/Planillas (Referencilaes)/
-legacy/data/
+legacy/HRC-CEMS-beta/Planillas (Referencilaes)/
+legacy/HRC-CEMS-beta/data/
 
 # --- Python ---
 __pycache__/

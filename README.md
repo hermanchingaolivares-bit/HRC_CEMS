@@ -27,7 +27,7 @@ El detalle está en [`AVANCES.md`](AVANCES.md).
 src/        El ETL: extracción, limpieza y carga
 database/   Las 11 tablas de PostgreSQL
 data/       Los datos en sus tres etapas
-legacy/     El proyecto anterior, solo para consultar
+legacy/     Versiones anteriores, solo para consultar
 ```
 
 La descripción completa está en [`ESTRUCTURA.md`](ESTRUCTURA.md).
@@ -113,8 +113,8 @@ Errores frecuentes:
 - [`ETAPAS.md`](ETAPAS.md) — qué hace cada una de las siete etapas
 - [`ESTRUCTURA.md`](ESTRUCTURA.md) — qué hay en el repositorio y para qué sirve
 - [`AVANCES.md`](AVANCES.md) — en qué fase vamos y qué falta
-- `legacy/ORIENTACION_PROYECTO.md` — diagnóstico del prototipo anterior
-- `legacy/GUIA_BASES_DATOS.md` — por qué PostgreSQL
+- `legacy/HRC-CEMS-beta/ORIENTACION_PROYECTO.md` — diagnóstico del prototipo anterior
+- `legacy/HRC-CEMS-beta/GUIA_BASES_DATOS.md` — por qué PostgreSQL
 
 ---
 

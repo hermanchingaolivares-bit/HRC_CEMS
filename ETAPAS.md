@@ -43,7 +43,7 @@ librerías hacen falta.
 ## Qué se hizo
 
 Se partió de cero. El proyecto anterior había crecido con carpetas y patrones que
-ya nadie recordaba para qué servían, así que se archivó completo en `legacy/` y se
+ya nadie recordaba para qué servían, así que se archivó completo en `legacy/HRC-CEMS-beta/` y se
 armó una estructura nueva con solo lo necesario.
 
 Se definieron cinco carpetas y nada más: `src/` para el código, `database/` para la

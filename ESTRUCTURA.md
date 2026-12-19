@@ -29,11 +29,14 @@ HRC-CEMS/
 │
 ├── tests/                Pruebas (python -m pytest)
 │
-├── legacy/               Proyecto anterior. Solo para consultar
-│   ├── scripts/          Como se resolvieron antes las cosas
-│   ├── data/             Datos del prototipo
-│   ├── Planillas (Referencilaes)/   Los Excel de origen
-│   └── *.md              Documentos de orientacion del prototipo
+├── legacy/               Versiones anteriores. Solo para consultar
+│   ├── HRC-CEMS-beta/    Prototipo anterior (web beta, scripts, planillas)
+│   │   ├── Web ingeniera clinica/   La web beta (referencia de estilo)
+│   │   ├── scripts/      Como se resolvieron antes las cosas
+│   │   ├── data/         Datos del prototipo
+│   │   ├── Planillas (Referencilaes)/   Los Excel de origen
+│   │   └── *.md          Documentos de orientacion del prototipo
+│   └── HRC-CEMS-1.0/     Archivos retirados de esta version (respaldos, duplicados)
 │
 ├── secrets/              Credenciales (no se suben a GitHub)
 │   └── credentials.json  Cuenta de servicio de Google
